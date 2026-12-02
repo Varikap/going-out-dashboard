@@ -1,57 +1,438 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6f3"><title>Home HQ — Before You Leave</title>
-<link rel="manifest" href="./manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="Home HQ"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef2ef">
+<title>Home HQ</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Home HQ">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <style>
-:root{--bg:#f3f5f2;--paper:#fff;--text:#192d2d;--muted:#627573;--green:#255b4f;--greenSoft:#e8f2ed;--line:#dfe7e3;--amber:#b67929;--shadow:0 5px 22px #233c3110}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #70a998;outline-offset:2px}.shell{min-height:100dvh;max-width:1750px;margin:auto;padding:clamp(12px,1.4vw,22px);display:flex;flex-direction:column;gap:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px}.brand{font-size:17px;font-weight:850;letter-spacing:-.04em}.brand b{color:var(--green)}.today{color:var(--muted);font-size:13px;margin-top:3px}.topright{display:flex;align-items:center;gap:15px}.clock{font-size:clamp(36px,4vw,60px);font-weight:800;letter-spacing:-.075em;line-height:1;font-variant-numeric:tabular-nums}.action{border:1px solid #cddbd4;border-radius:11px;padding:10px 14px;background:white;color:var(--green);font-size:13px;font-weight:750}.action.primary{background:var(--green);color:white;border-color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:13px;flex:1;min-height:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}.brief{padding:clamp(16px,1.8vw,25px);display:flex;flex-direction:column;gap:15px;min-height:0}.sectionHeader{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:850;color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.7vw,39px);letter-spacing:-.055em;line-height:1.12}h2{font-size:clamp(21px,2vw,28px);letter-spacing:-.04em}.weatherHero{background:linear-gradient(125deg,#e6f1ed,#f3f8f3);border:1px solid #d7e8df;border-radius:16px;padding:13px 16px}.weatherTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.tempwrap{display:flex;align-items:center;gap:12px}.conditionIcon{font-size:clamp(38px,4.5vw,62px);line-height:1}.temperature{font-size:clamp(45px,5.5vw,77px);font-weight:800;letter-spacing:-.08em;line-height:1}.feels{font-size:13px;color:#4e7465;margin-top:6px}.rainBig{text-align:right}.rainBig .value{font-size:clamp(33px,3.6vw,49px);font-weight:850;letter-spacing:-.06em;color:#187eaa;line-height:1.05}.rainBig .lbl{color:#497286;font-size:12px;font-weight:700}.weatherStats{display:flex;justify-content:space-between;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid #cbded4;flex-wrap:wrap}.weatherStats span{color:#567267;font-size:12px}.weatherStats b{color:#223d37;font-weight:800}.adviceBox{display:grid;grid-template-columns:1fr 1fr;gap:9px}.adviceCell{background:#f7f9f6;border:1px solid var(--line);padding:13px;border-radius:14px;min-width:0}.adviceCell .small{font-size:11px;color:#54736a;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:7px}.adviceCell strong{display:block;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.04em;line-height:1.15}.adviceCell p{font-size:13px;color:#637672;margin-top:6px;line-height:1.35}.adviceCell.wear{background:#e5f0e9;border-color:#d4e5d9}.adviceCell.bring{background:#fff5e6;border-color:#f2e6ce}.headsUp{background:#f1f5f3;border-left:4px solid #5d8e7e;border-radius:9px;padding:10px 12px;font-size:13px;color:#38584e;line-height:1.35}.headsUp strong{color:#285448}.striplabel{font-size:11px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:#6b7d77;margin-bottom:7px}.hours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.hour{display:flex;align-items:center;flex-direction:column;gap:4px;background:#f7f9f7;border-radius:10px;padding:9px 3px}.hour .t{font-size:12px;color:#617871}.hour .ic{font-size:22px}.hour b{font-size:16px}.hour .rain{font-size:12px;color:#187eaa;font-weight:800}.bottomBrief{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}.reminders{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12px;color:#4d625b}.miniTag{border:1px solid #d9e3dc;background:#f3f7f4;border-radius:8px;padding:5px 8px;font-weight:700}.board{padding:clamp(15px,1.7vw,24px);display:flex;flex-direction:column;gap:12px;min-height:0}.boardHeader{display:flex;align-items:center;justify-content:space-between;gap:8px}.boardIntro{font-size:12px;color:var(--muted);margin-top:5px}.boardStats{display:flex;gap:8px;align-items:center;font-size:12px;color:#53756b}.boardStats b{font-size:16px;color:var(--green)}.boardColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;flex:1;min-height:190px}.column{background:#f3f6f3;border-radius:14px;display:flex;flex-direction:column;min-width:0;padding:9px;gap:9px}.column.doing{background:#fff6e8}.column.done{background:#edf5ee}.columnHead{display:flex;justify-content:space-between;gap:3px;align-items:center;font-size:clamp(12px,1.15vw,16px);font-weight:850}.columnCount{color:#668075;font-size:12px}.cards{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0;scrollbar-width:thin}.task{background:white;border:1px solid #e1e8e3;border-radius:11px;padding:10px 9px;min-width:0;display:flex;flex-direction:column;gap:7px}.taskname{font-size:clamp(12px,1.15vw,16px);font-weight:750;line-height:1.3;overflow-wrap:anywhere}.taskowner{font-size:11px;color:#677f73}.taskbuttons{display:flex;gap:4px;justify-content:space-between}.move{border:1px solid #d8e4db;background:#f4f8f4;border-radius:7px;color:#335b4c;min-width:29px;min-height:29px;font-size:14px}.move:disabled{opacity:.25}.remove{background:transparent;border:0;color:#a26d68;font-size:17px;min-height:29px;min-width:24px}.empty{font-size:12px;color:#86958b;line-height:1.4;padding:9px 3px}.boardFoot{font-size:12px;color:#6f8177;display:flex;justify-content:space-between;gap:8px}.quote{border:1px solid #e5e8e0;background:#fafbf8;border-radius:14px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#50665d}.quote .words{font-size:clamp(12px,1.25vw,16px);font-weight:600;line-height:1.35}.quote .by{white-space:nowrap;font-size:11px;color:#77887d}.footer{font-size:11px;color:#7f8c86;display:flex;justify-content:space-between;align-items:center;gap:8px}.footer button{border:0;background:none;text-decoration:underline;color:#567b70}.dialog{border:1px solid #d5e1d9;border-radius:17px;padding:0;width:min(92vw,440px);box-shadow:0 22px 70px #1b3d3055}.dialog::backdrop{background:#152b2599}.dialog form{padding:22px;display:grid;gap:13px}.dialog h2{font-size:25px}.dialog label{display:grid;gap:5px;font-size:12px;font-weight:750;color:#557064}.dialog input,.dialog select{width:100%;min-height:43px;border:1px solid #ccdcd1;border-radius:9px;padding:9px 11px;background:white;font-size:15px;color:#243b32}.dialogButtons{display:flex;justify-content:flex-end;gap:8px}.modeToggle{font-size:12px}.hidden{display:none!important}body.evening{--bg:#edf1f5;--paper:#fdfefe;--text:#263448;--green:#405f81;--greenSoft:#e7eef5;--line:#dde5ed}body.evening .weatherHero{background:linear-gradient(125deg,#e6eff8,#f4f6fb);border-color:#d5e2ed}body.evening .adviceCell.wear{background:#e7eef7}body.evening .adviceCell.bring{background:#f5f0e6}
-@media(orientation:landscape) and (max-height:730px) and (min-width:740px){.shell{gap:8px;padding:9px 13px}.top{min-height:43px}.brand{font-size:15px}.clock{font-size:35px}.today{font-size:11px}.layout{gap:9px}.brief,.board{padding:12px;gap:9px}.weatherHero{padding:10px 12px}.temperature{font-size:48px}.conditionIcon{font-size:38px}.rainBig .value{font-size:34px}.weatherStats{margin-top:7px;padding-top:7px}.adviceCell{padding:10px}.adviceCell strong{font-size:18px}.adviceCell p{font-size:12px}.headsUp{padding:7px 9px;font-size:12px}.hour{padding:5px 2px;gap:1px}.hour .ic{font-size:17px}.hour b{font-size:14px}.hour .rain{font-size:11px}.boardColumns{gap:6px}.column{padding:7px;gap:6px}.task{padding:7px}.taskname{font-size:12px}.boardHeader h2{font-size:23px}.quote{padding:7px 12px}.footer{font-size:10px}}
-@media(max-width:740px),(orientation:portrait){.shell{min-height:100dvh}.layout{grid-template-columns:1fr}.boardColumns{min-height:300px}.brief,.board{padding:16px}.clock{font-size:38px}.weatherStats{gap:9px}.quote{align-items:start}.quote .by{white-space:normal}.top{flex-wrap:wrap}}
-@media(max-width:420px){.boardColumns{grid-template-columns:1fr}.cards{max-height:260px}.adviceBox{grid-template-columns:1fr}.hours{gap:2px}.hour .rain{font-size:10px}.boardStats{display:none}}
- .reminderItems{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.bottomBrief>.action{flex-shrink:0;padding:7px 10px;font-size:12px}.reminderEditList{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto}.reminderEditRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:#f3f7f4;border-radius:9px;font-size:15px;font-weight:650}.reminderEditRow .action{font-size:12px;padding:7px 10px}.dialogHelp{font-size:13px;color:#687970;line-height:1.4}
+:root{
+  --bg:#eef2ef; --paper:#ffffff; --line:#d9e4de; --text:#18302b; --muted:#61756f;
+  --green:#24584c; --green-soft:#e7f0eb; --sand:#f6efdf; --blue:#e9f1f7; --shadow:0 6px 24px rgba(28,58,49,.08);
+  --danger:#1b7dab; --warn:#b87420; --done:#edf6ee;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fb0a0;outline-offset:2px}
+.hidden{display:none !important}
+.shell{min-height:100dvh;max-width:1700px;margin:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.brand{font-size:18px;font-weight:900;letter-spacing:-.03em}
+.brand b{color:var(--green)}
+.subdate{font-size:13px;color:var(--muted);margin-top:4px}
+.nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid #cfdcd6;background:rgba(255,255,255,.72);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;color:var(--green)}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.topright{display:flex;align-items:center;gap:10px}
+.clock{font-size:clamp(38px,4vw,64px);font-weight:900;letter-spacing:-.08em;line-height:1}
+.action{border:1px solid #cfdcd6;border-radius:12px;padding:10px 14px;background:#fff;color:var(--green);font-size:13px;font-weight:800}
+.action.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);min-width:0}
+.view{display:grid;gap:12px}
+#homeView{grid-template-columns:1.25fr .95fr;align-items:start}
+.leftCol,.rightCol{display:grid;gap:12px;min-width:0}
+.card{padding:18px}
+.card h2,.card h3,.card p{margin:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:900;color:var(--green);margin-bottom:6px}
+.heroTop{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.heroTitle{font-size:clamp(28px,2.5vw,42px);font-weight:900;letter-spacing:-.05em;line-height:1.05}
+.heroDesc{font-size:14px;color:var(--muted);margin-top:6px}
+.weatherHero{background:linear-gradient(135deg,#edf5f1,#f7faf8);border:1px solid #dbe7e1;border-radius:18px;padding:18px;display:grid;gap:16px}
+.heroWeatherTop{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.bigIcon{font-size:58px;line-height:1}
+.tempBlock{display:flex;flex-direction:column;gap:4px}
+.bigTemp{font-size:clamp(54px,6vw,90px);font-weight:900;letter-spacing:-.09em;line-height:1}
+.condLine{font-size:15px;color:#507066;font-weight:700}
+.rainBox{text-align:right;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:var(--blue);border:1px solid #dce7f0;border-radius:16px;padding:12px 14px;min-width:152px}
+.rainBox .label{font-size:12px;font-weight:900;color:#53758b;text-transform:uppercase;letter-spacing:.08em}
+.rainBox .value{font-size:clamp(34px,3.8vw,54px);font-weight:900;letter-spacing:-.06em;color:var(--danger);line-height:1}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.metric .ml{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.metric .mv{font-size:18px;font-weight:900;margin-top:4px}
+.planGrid{display:grid;grid-template-columns:1.1fr .95fr;gap:12px}
+.summaryCard{background:var(--green-soft);border:1px solid #d8e5dd;border-radius:18px;padding:16px}
+.summaryCard .eyebrow,.essentialsCard .eyebrow,.forecastCard .eyebrow,.shoppingCard .eyebrow,.focusCard .eyebrow,.quoteCard .eyebrow{margin-bottom:8px}
+.summaryMain{font-size:clamp(26px,2.5vw,36px);font-weight:900;letter-spacing:-.05em;line-height:1.05}
+.summarySub{font-size:15px;color:#48645c;margin-top:8px;line-height:1.4}
+.takeList{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d2ddd7;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;color:#2c4c44}
+.essentialsCard{background:var(--sand);border:1px solid #ebdfc4;border-radius:18px;padding:16px;display:grid;gap:12px}
+.subsectionTitle{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#7d663e}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.editRow{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.forecastCard{padding:18px}
+.forecastCompare{display:grid;grid-template-columns:.95fr 1.2fr;gap:12px}
+.nowMini{background:#f7faf7;border:1px solid var(--line);border-radius:16px;padding:14px}
+.nowMini .big{font-size:30px;font-weight:900;letter-spacing:-.05em}
+.nowMini .small{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+.homewardStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hourCard{background:#f7faf8;border:1px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center}
+.hourCard .ht{font-size:12px;color:var(--muted);font-weight:700}
+.hourCard .hi{font-size:22px;line-height:1;margin:4px 0}
+.hourCard .hv{font-size:18px;font-weight:900}
+.hourCard .hr{font-size:12px;color:var(--danger);font-weight:900;margin-top:3px}
+.shoppingCard,.focusCard,.quoteCard{padding:18px}
+.listPreview{display:grid;gap:8px;margin-top:10px}
+.previewRow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.previewRow.done{opacity:.55;text-decoration:line-through}
+.previewRow .name{font-weight:800;font-size:15px}
+.previewRow .meta{font-size:12px;color:var(--muted)}
+.smallMuted{font-size:13px;color:var(--muted)}
+.focusList{display:grid;gap:8px;margin-top:10px}
+.focusItem{display:flex;justify-content:space-between;gap:10px;align-items:start;border:1px solid var(--line);background:#f8faf8;border-radius:12px;padding:10px 12px}
+.focusItem .title{font-weight:800;font-size:15px;line-height:1.3}
+.focusItem .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.quoteCard{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.quoteText{font-size:16px;font-weight:700;color:#435d56;line-height:1.45}
+.quoteBy{font-size:12px;color:#70827b;white-space:nowrap}
+.boardSummary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.summaryBadge{background:#f5f8f6;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;color:#39564e}
+.fullPanel{padding:18px;display:grid;gap:14px}
+.panelHead{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.panelHead h2{font-size:32px;font-weight:900;letter-spacing:-.05em}
+.boardColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:380px}
+.column{background:#f4f7f4;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.column.doing{background:#fff8ea}.column.done{background:#eef6ef}
+.columnHead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px}
+.cards{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0}
+.task{background:#fff;border:1px solid #dee7e1;border-radius:14px;padding:11px;display:grid;gap:8px}
+.taskname{font-weight:800;font-size:15px;line-height:1.3}
+.taskmeta{font-size:12px;color:var(--muted)}
+.taskbuttons{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.move{border:1px solid #d8e3dd;background:#f3f7f4;border-radius:9px;min-width:32px;min-height:32px;color:#34594c;font-weight:900}
+.move:disabled{opacity:.35}.remove{border:0;background:transparent;color:#a36561;font-size:18px;min-width:24px}
+.shoppingLayout{display:grid;grid-template-columns:1fr .9fr;gap:14px}
+.shopList{display:grid;gap:10px}
+.shopItem{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.shopItem.done{opacity:.55}
+.shopName{font-weight:800;font-size:15px}.shopQty{font-size:13px;color:var(--muted)}
+.checkbox{width:22px;height:22px}
+.empty{font-size:14px;color:#7a8d85;padding:6px 2px;line-height:1.4}
+.footer{font-size:11px;color:#7a8a84;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.footer button{border:0;background:none;text-decoration:underline;color:#567b70}
+.dialog{border:1px solid #d8e4de;border-radius:18px;padding:0;width:min(92vw,460px);box-shadow:0 24px 80px rgba(18,42,35,.35)}
+.dialog::backdrop{background:rgba(16,35,28,.45)}
+.dialog form{padding:22px;display:grid;gap:14px}
+.dialog h2{font-size:28px;letter-spacing:-.04em;margin:0}
+.dialog label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#567066}
+.dialog input,.dialog select{width:100%;min-height:44px;border:1px solid #ccd9d2;border-radius:10px;padding:10px 12px;background:#fff;font-size:15px;color:#203930}
+.dialogButtons{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.help{font-size:13px;color:#6e8079;line-height:1.4}
 @media (display-mode: fullscreen){#fullscreenBtn{display:none}}
-#fullscreenBtn{white-space:nowrap}
-@media(max-width:950px){#fullscreenBtn{padding:8px 10px}}
 :fullscreen .shell{min-height:100dvh}
-</style></head><body><div class="shell">
-<header class="top"><div><div class="brand">◈ <b>HOME HQ</b> <span style="font-weight:500;color:#82918b">/ Novi Sad</span></div><div class="today" id="date">Today</div></div><div class="topright"><button class="action" id="fullscreenBtn" title="Use the whole screen" aria-label="Enter fullscreen">⛶ Fullscreen</button><button class="action modeToggle" id="toggleMode" title="Preview evening or resume automatic mode">Evening preview</button><div class="clock" id="clock">--:--</div></div></header>
-<div class="layout"><section class="brief panel" aria-label="Before you leave"><div class="sectionHeader"><div><div class="eyebrow" id="briefTag">Your daily briefing</div><h1 id="briefTitle">Before you leave</h1></div><button class="action" id="refresh" title="Refresh forecast">↻ Weather</button></div>
-<div class="weatherHero"><div class="weatherTop"><div class="tempwrap"><div class="conditionIcon" id="weatherIcon">☁️</div><div><div class="temperature" id="temperature">--°</div><div class="feels" id="feels">Loading Novi Sad forecast…</div></div></div><div class="rainBig"><div class="value" id="rainChance">--%</div><div class="lbl" id="rainLabel">Rain chance today</div></div></div><div class="weatherStats"><span>💨 Wind <b id="wind">—</b></span><span>🌬️ Gusts <b id="gust">—</b></span><span>🌅 Sunset <b id="sunset">—</b></span></div></div>
-<div class="adviceBox"><div class="adviceCell wear"><div class="small">👕 What to wear</div><strong id="wear">Checking weather…</strong><p id="wearDetail">Clothing suggestion will appear here.</p></div><div class="adviceCell bring"><div class="small">🎒 What to bring</div><strong id="bring">Checking weather…</strong><p id="bringDetail">Practical things for your day.</p></div></div>
-<div class="headsUp"><strong>Heads-up · </strong><span id="headsUp">Checking rain timing and your return home forecast.</span></div>
-<div><div class="striplabel" id="hourTitle">Coming hours · rain probability under each temperature</div><div class="hours" id="hours"><div class="empty">Weather updates when online.</div></div></div>
-<div class="bottomBrief"><div class="reminders"><b>Don't forget</b><span id="customReminders" class="reminderItems"></span><span id="dueReminder"></span></div><button class="action" id="editReminders" type="button" title="Edit your don't forget reminders">✎ Edit</button></div></section>
-<section class="board panel" aria-label="Shared to-do board"><div class="boardHeader"><div><div class="eyebrow">Nikola &amp; Olivera</div><h2>Our To Do Board</h2><div class="boardIntro">Move tasks as you make progress. Saved on this tablet.</div></div><button class="action primary" id="addTask">+ Add task</button></div>
-<div class="boardStats"><span><b id="openTasks">0</b> open</span><span>·</span><span><b id="doneTasks">0</b> completed</span></div>
-<div class="boardColumns"><section class="column"><div class="columnHead">To do <span class="columnCount" id="todoCount">0</span></div><div class="cards" id="todoCards"></div></section><section class="column doing"><div class="columnHead">Doing <span class="columnCount" id="doingCount">0</span></div><div class="cards" id="doingCards"></div></section><section class="column done"><div class="columnHead">Done <span class="columnCount" id="doneCount">0</span></div><div class="cards" id="doneCards"></div></section></div>
-<div class="boardFoot"><span>Tap ← or → to move tasks</span><button class="action" id="addReminder" style="padding:7px 10px">+ Appointment</button></div></section></div>
-<div class="quote" aria-label="Daily quote"><div class="words" id="quote">A small thought to start the day.</div><div class="by" id="quoteAuthor"></div></div>
-<div class="footer"><span id="status">Your tasks stay on this tablet · Weather requires Wi-Fi</span><button id="exportBtn">Backup tasks</button></div></div>
-<dialog class="dialog" id="taskDialog"><form method="dialog" id="taskForm"><h2>Add a task</h2><label>Task title<input id="taskTitle" maxlength="120" placeholder="e.g. Buy groceries" required></label><label>Assigned to<select id="taskOwner"><option value="Both">Both</option><option value="Nikola">Nikola</option><option value="Olivera">Olivera</option></select></label><label>When?<input id="taskDue" type="date"></label><label>Priority<select id="taskPriority"><option>Normal</option><option>High</option></select></label><div class="dialogButtons"><button class="action" type="button" data-close="taskDialog">Cancel</button><button class="action primary" type="submit">Add task</button></div></form></dialog>
-<dialog class="dialog" id="reminderDialog"><form id="reminderForm" method="dialog"><h2>Edit Don't Forget</h2><p class="dialogHelp">Keep your everyday essentials here. These reminders stay saved on this tablet.</p><div id="reminderEditList" class="reminderEditList"></div><label>Add an item<input id="newReminder" maxlength="60" placeholder="e.g. Lunch, glasses, headphones"></label><div class="dialogButtons"><button class="action" type="button" data-close="reminderDialog">Close</button><button class="action primary" type="submit">+ Add reminder</button></div></form></dialog>
-<dialog class="dialog" id="eventDialog"><form method="dialog" id="eventForm"><h2>Add an appointment</h2><label>What?<input id="eventTitle" maxlength="120" placeholder="e.g. Dentist" required></label><label>Date<input id="eventDate" type="date" required></label><label>Time<input id="eventTime" type="time" required value="09:00"></label><div class="dialogButtons"><button type="button" class="action" data-close="eventDialog">Cancel</button><button type="submit" class="action primary">Save appointment</button></div></form></dialog>
+@media (max-width:1100px){
+  #homeView,.shoppingLayout,.forecastCompare{grid-template-columns:1fr}
+  .top{grid-template-columns:1fr;justify-items:start}
+  .nav{justify-content:flex-start}
+  .topright{justify-self:stretch;justify-content:space-between;width:100%}
+}
+@media (max-width:780px),(orientation:portrait){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .planGrid{grid-template-columns:1fr}
+  .boardColumns{grid-template-columns:1fr}
+  .homewardStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heroWeatherTop{grid-template-columns:1fr}
+  .rainBox{text-align:left}
+}
+@media (orientation:landscape) and (max-height:760px){
+  .shell{padding:10px;gap:10px}
+  .card,.fullPanel{padding:14px}
+  .bigTemp{font-size:60px}
+  .clock{font-size:42px}
+  .heroTitle{font-size:31px}
+  .summaryMain{font-size:28px}
+  .panel{border-radius:20px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div>
+      <div class="brand">◈ <b>HOME HQ</b> <span style="font-weight:500;color:#82918b">/ Novi Sad</span></div>
+      <div class="subdate" id="date">Today</div>
+    </div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <button class="tab active" data-view="home">Home</button>
+      <button class="tab" data-view="board">Board</button>
+      <button class="tab" data-view="shopping">Shopping</button>
+    </nav>
+    <div class="topright">
+      <button class="action" id="fullscreenBtn" title="Use the whole screen">⛶ Fullscreen</button>
+      <button class="action" id="toggleMode">Evening preview</button>
+      <div class="clock" id="clock">--:--</div>
+    </div>
+  </header>
+
+  <section id="homeView" class="view">
+    <div class="leftCol">
+      <article class="panel card">
+        <div class="heroTop">
+          <div>
+            <div class="eyebrow" id="briefTag">Daily outside check</div>
+            <div class="heroTitle" id="briefTitle">Before you leave</div>
+            <div class="heroDesc" id="heroDesc">Weather, clothing, and the one thing you should know before going out.</div>
+          </div>
+          <button class="action" id="refresh">↻ Weather</button>
+        </div>
+        <div class="weatherHero" style="margin-top:14px">
+          <div class="heroWeatherTop">
+            <div class="bigIcon" id="weatherIcon">☁️</div>
+            <div class="tempBlock">
+              <div class="bigTemp" id="temperature">--°</div>
+              <div class="condLine" id="feels">Loading Novi Sad forecast…</div>
+            </div>
+            <div class="rainBox">
+              <div class="label" id="rainLabel">Rain chance today</div>
+              <div class="value" id="rainChance">--%</div>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="ml">Wind</div><div class="mv" id="wind">—</div></div>
+            <div class="metric"><div class="ml">Gusts</div><div class="mv" id="gust">—</div></div>
+            <div class="metric"><div class="ml">Sunset</div><div class="mv" id="sunset">—</div></div>
+            <div class="metric"><div class="ml">Homeward rain</div><div class="mv" id="returnRain">—</div></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="planGrid">
+        <article class="summaryCard panel">
+          <div class="eyebrow">Plan</div>
+          <div class="summaryMain" id="wear">Checking weather…</div>
+          <div class="summarySub" id="wearDetail">Clothing suggestion will appear here.</div>
+          <div class="takeList" id="dynamicCarry"></div>
+        </article>
+        <article class="essentialsCard panel">
+          <div class="editRow">
+            <div>
+              <div class="eyebrow" style="color:#886d3a">Take with you</div>
+              <div style="font-size:22px;font-weight:900;letter-spacing:-.04em">Today’s essentials</div>
+            </div>
+            <button class="action" id="editReminders">✎ Edit</button>
+          </div>
+          <div>
+            <div class="subsectionTitle">Every day</div>
+            <div class="chips" id="customReminders"></div>
+          </div>
+          <div>
+            <div class="subsectionTitle">Today only</div>
+            <div class="chips" id="todayOnly"></div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel forecastCard">
+        <div class="eyebrow">Forecast</div>
+        <div style="font-size:24px;font-weight:900;letter-spacing:-.04em">Now vs. when you come back</div>
+        <div class="forecastCompare" style="margin-top:12px">
+          <div class="nowMini">
+            <div class="eyebrow" style="margin-bottom:6px">Leaving now</div>
+            <div class="big" id="leaveNowTemp">--°</div>
+            <div class="small" id="leaveNowText">Current conditions and rain right now.</div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px">Homeward · 16:00–19:00</div>
+            <div class="homewardStrip" id="homewardStrip"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel quoteCard">
+        <div>
+          <div class="eyebrow">Quote</div>
+          <div class="quoteText" id="quote">A small thought to start the day.</div>
+        </div>
+        <div class="quoteBy" id="quoteAuthor"></div>
+      </article>
+    </div>
+
+    <div class="rightCol">
+      <article class="panel shoppingCard">
+        <div class="editRow">
+          <div>
+            <div class="eyebrow">Shopping</div>
+            <div style="font-size:28px;font-weight:900;letter-spacing:-.05em">Shopping list</div>
+            <div class="smallMuted" id="shoppingSummary">Everything you still need to buy.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="action" id="copyShopping">Copy list</button>
+            <button class="action primary" data-goto="shopping">Open list</button>
+          </div>
+        </div>
+        <div class="listPreview" id="shoppingPreview"></div>
+      </article>
+
+      <article class="panel focusCard">
+        <div class="editRow">
+          <div>
+            <div class="eyebrow">Today’s focus</div>
+            <div style="font-size:28px;font-weight:900;letter-spacing:-.05em">Nikola & Olivera</div>
+            <div class="smallMuted">Only active tasks show here. Open the full board for everything.</div>
+          </div>
+          <button class="action primary" data-goto="board">Open board</button>
+        </div>
+        <div class="boardSummary" id="boardSummary"></div>
+        <div class="focusList" id="focusList"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="boardView" class="view hidden">
+    <article class="panel fullPanel">
+      <div class="panelHead">
+        <div>
+          <div class="eyebrow">Nikola & Olivera</div>
+          <h2>Our board</h2>
+          <div class="smallMuted">Move tasks as you make progress. Saved only on this tablet.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="action" id="addReminder">+ Appointment</button>
+          <button class="action primary" id="addTask">+ Add task</button>
+        </div>
+      </div>
+      <div class="boardColumns">
+        <section class="column">
+          <div class="columnHead">To do <span id="todoCount">0</span></div>
+          <div class="cards" id="todoCards"></div>
+        </section>
+        <section class="column doing">
+          <div class="columnHead">Doing <span id="doingCount">0</span></div>
+          <div class="cards" id="doingCards"></div>
+        </section>
+        <section class="column done">
+          <div class="columnHead">Done <span id="doneCount">0</span></div>
+          <div class="cards" id="doneCards"></div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <section id="shoppingView" class="view hidden">
+    <article class="panel fullPanel">
+      <div class="panelHead">
+        <div>
+          <div class="eyebrow">Shopping</div>
+          <h2>Shared shopping list</h2>
+          <div class="smallMuted">Simple, visible, and easy to check off while shopping.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="action" id="clearBought">Clear bought</button>
+          <button class="action" id="copyShopping2">Copy list</button>
+        </div>
+      </div>
+      <div class="shoppingLayout">
+        <div class="shopList" id="shopList"></div>
+        <div class="panel" style="padding:16px;background:#f9fbf9">
+          <div class="eyebrow">Add item</div>
+          <form id="shoppingForm" style="display:grid;gap:12px">
+            <label>Item name<input id="shopName" maxlength="80" placeholder="e.g. Milk" required></label>
+            <label>Quantity / note<input id="shopQty" maxlength="40" placeholder="e.g. 2 L, 500 g, 1 pack"></label>
+            <div class="dialogButtons" style="justify-content:flex-start"><button class="action primary" type="submit">+ Add to list</button></div>
+          </form>
+          <div class="help">Tip: the Home screen shows only the first few unbought items, so this full list stays useful without cluttering the main dashboard.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="footer"><span id="status">Tasks and shopping stay on this tablet · Weather requires internet</span><button id="exportBtn">Backup data</button></div>
+</div>
+
+<dialog class="dialog" id="taskDialog"><form method="dialog" id="taskForm">
+  <h2>Add a task</h2>
+  <label>Task title<input id="taskTitle" maxlength="120" placeholder="e.g. Buy groceries" required></label>
+  <label>Assigned to<select id="taskOwner"><option value="Both">Both</option><option value="Nikola">Nikola</option><option value="Olivera">Olivera</option></select></label>
+  <label>When?<input id="taskDue" type="date"></label>
+  <label>Priority<select id="taskPriority"><option>Normal</option><option>High</option></select></label>
+  <div class="dialogButtons"><button class="action" type="button" data-close="taskDialog">Cancel</button><button class="action primary" type="submit">Add task</button></div>
+</form></dialog>
+
+<dialog class="dialog" id="reminderDialog"><form id="reminderForm" method="dialog">
+  <h2>Edit everyday essentials</h2>
+  <p class="help">This list is for the things you usually carry: keys, wallet, glasses, documents, lunch, and similar.</p>
+  <div id="reminderEditList" style="display:grid;gap:8px"></div>
+  <label>Add an item<input id="newReminder" maxlength="60" placeholder="e.g. Headphones"></label>
+  <div class="dialogButtons"><button class="action" type="button" data-close="reminderDialog">Close</button><button class="action primary" type="submit">+ Add item</button></div>
+</form></dialog>
+
+<dialog class="dialog" id="eventDialog"><form method="dialog" id="eventForm">
+  <h2>Add an appointment</h2>
+  <label>What?<input id="eventTitle" maxlength="120" placeholder="e.g. Dentist" required></label>
+  <label>Date<input id="eventDate" type="date" required></label>
+  <label>Time<input id="eventTime" type="time" required value="09:00"></label>
+  <div class="dialogButtons"><button type="button" class="action" data-close="eventDialog">Cancel</button><button type="submit" class="action primary">Save appointment</button></div>
+</form></dialog>
+
 <script>
-'use strict';const $=id=>document.getElementById(id),TZ='Europe/Belgrade',KEY='home-hq-local-v1';const defaultData={tasks:[],events:[],goal:'',goalNote:'',reminders:['Keys','Phone','Wallet']};let data;try{data={...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!Array.isArray(data.tasks))data.tasks=[];if(!Array.isArray(data.events))data.events=[];if(!Array.isArray(data.reminders))data.reminders=[...defaultData.reminders]}catch{data={...defaultData}};
-const state={weather:null,lastUpdate:0,forceEvening:null,evening:false};function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{setStatus('Storage is unavailable. Tasks may not persist.')}}function setStatus(t){$('status').textContent=t}function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n}function nowParts(){const x=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return Object.fromEntries(x.map(z=>[z.type,z.value]))}function ymd(p=nowParts()){return `${p.year}-${p.month}-${p.day}`}function plusDay(d){let z=new Date(d+'T12:00:00Z');z.setUTCDate(z.getUTCDate()+1);return z.toISOString().slice(0,10)}function textDate(p){return new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(new Date())}function tick(){const p=nowParts();$('clock').textContent=p.hour+':'+p.minute;$('date').textContent=textDate(p);const evening=state.forceEvening??(Number(p.hour)>=17);const changed=evening!==state.evening;state.evening=evening;document.body.classList.toggle('evening',evening);$('briefTitle').textContent=evening?'Prepare for tomorrow':'Before you leave';$('briefTag').textContent=evening?'A look at tomorrow':'Your daily briefing';$('toggleMode').textContent=state.forceEvening!==null?'Auto mode':evening?'Day preview':'Evening preview';$('rainLabel').textContent=evening?'Rain chance tomorrow':'Rain chance ahead';if(changed){renderWeather();renderBoard()}}
-const statuses=['todo','doing','done'];function renderBoard(){for(const s of statuses){const box=$(s+'Cards');box.replaceChildren();const arr=data.tasks.filter(t=>t.status===s);$(s+'Count').textContent=arr.length;if(!arr.length)box.append(node('div',s==='done'?'Nothing finished yet.':'Nothing here yet.','empty'));for(const t of arr){const c=node('article',undefined,'task');c.append(node('div',t.title,'taskname'));let meta=[t.owner==='Me'?'Nikola':t.owner==='Wife'?'Olivera':t.owner||'Both'];if(t.priority==='High')meta.push('Important');if(t.due)meta.push(t.due===ymd()?'Today':t.due===plusDay(ymd())?'Tomorrow':t.due.slice(5));c.append(node('div',meta.join(' · '),'taskowner'));const acts=node('div',undefined,'taskbuttons');for(const [symbol,dir] of [['←',-1],['→',1]]){let b=node('button',symbol,'move');b.type='button';const next=statuses.indexOf(s)+dir;b.disabled=next<0||next>2;b.setAttribute('aria-label',`Move ${t.title} ${dir<0?'back':'forward'}`);b.onclick=()=>{t.status=statuses[next];save();renderBoard()};acts.append(b)}const del=node('button','×','remove');del.type='button';del.title='Delete task';del.onclick=()=>{if(confirm('Delete '+t.title+'?')){data.tasks=data.tasks.filter(x=>x.id!==t.id);save();renderBoard()}};acts.append(del);c.append(acts);box.append(c)}}$('openTasks').textContent=data.tasks.filter(t=>t.status!=='done').length;$('doneTasks').textContent=data.tasks.filter(t=>t.status==='done').length;renderReminders()}
-function renderReminders(){const own=$('customReminders');own.replaceChildren();for(const item of data.reminders){own.append(node('span',item,'miniTag'))}if(!data.reminders.length)own.append(node('span','No regular reminders','empty'));const el=$('dueReminder');el.replaceChildren();const date=state.evening?plusDay(ymd()):ymd();const dueTasks=data.tasks.filter(t=>t.status!=='done'&&t.due===date).slice(0,1);const events=data.events.filter(e=>e.date===date).sort((a,b)=>a.time.localeCompare(b.time)).slice(0,1);for(const t of dueTasks)el.append(node('span','✓ '+t.title,'miniTag'));for(const e of events)el.append(node('span',e.time+' '+e.title,'miniTag'))}
-function icon(code,isDay=true){if(code===0)return isDay?'☀️':'🌙';if(code<=2)return'🌤️';if(code===3)return'☁️';if(code<51)return'🌫️';if(code<70||code>=80&&code<=82)return'🌧️';if(code<90)return'🌨️';return'⛈️'}function condition(code){if(code===0)return'Clear';if(code<=2)return'Partly cloudy';if(code===3)return'Cloudy';if(code<51)return'Foggy';if(code<70||code>=80&&code<=82)return'Rainy';if(code<90)return'Snowy';return'Stormy'}function fmt(v,unit=''){return Number.isFinite(v)?Math.round(v)+unit:'—'}function maxNums(arr){return Math.max(0,...arr.filter(Number.isFinite))}
-function renderWeather(){const w=state.weather;if(!w)return;const p=nowParts(),today=ymd(p),target=state.evening?plusDay(today):today,h=w.hourly,c=w.current,d=w.daily;let start=state.evening?h.time.findIndex(x=>x>=target+'T07:00'):h.time.findIndex(x=>x>=today+'T'+p.hour+':00');if(start<0)start=0;const displayIndices=Array.from({length:5},(_,i)=>start+i).filter(i=>i<h.time.length);const outlookIndices=h.time.map((x,i)=>({x,i})).filter(o=>o.x.startsWith(target+'T')&&(state.evening?Number(o.x.slice(11,13))>=7&&Number(o.x.slice(11,13))<=20:o.i>=start&&Number(o.x.slice(11,13))<=23)).map(o=>o.i);const look=outlookIndices.length?outlookIndices:displayIndices;const main=state.evening?{temperature_2m:h.temperature_2m[start],apparent_temperature:h.apparent_temperature[start],weather_code:h.weather_code[start],wind_speed_10m:h.wind_speed_10m[start],is_day:1}:c;const rain=maxNums(look.map(i=>h.precipitation_probability[i]));const gust=maxNums(look.map(i=>h.wind_gusts_10m[i]));const wind=main.wind_speed_10m;const feels=main.apparent_temperature;const relevantDay=d.time.indexOf(target);$('weatherIcon').textContent=icon(main.weather_code,!!main.is_day);$('temperature').textContent=fmt(main.temperature_2m,'°');$('feels').textContent=condition(main.weather_code)+' · Feels like '+fmt(feels,'°C');$('rainChance').textContent=fmt(rain,'%');$('wind').textContent=fmt(wind,' km/h');$('gust').textContent=fmt(gust,' km/h');$('sunset').textContent=d.sunset?.[relevantDay]?.slice(11,16)||'—';
-const hourBox=$('hours');hourBox.replaceChildren();for(let i of displayIndices){const b=node('div',undefined,'hour');b.append(node('span',h.time[i].slice(11,16),'t'),node('span',icon(h.weather_code[i]),'ic'),node('b',fmt(h.temperature_2m[i],'°')),node('span',fmt(h.precipitation_probability[i],'%')+' rain','rain'));hourBox.append(b)}
-let wear=feels<0?'Winter coat':feels<7?'Warm coat':feels<13?'Jacket + layer':feels<18?'Light jacket':feels<23?'Light layers':'T-shirt / light clothes';let details=feels<13?'Long trousers and closed shoes.':feels<23?'Comfortable trousers and regular shoes.':'Dress for warmer weather.';if(gust>=40)details+=' Wind-resistant outer layer.';if(rain>=65)details+=' Waterproof shoes if possible.';
-$('wear').textContent=wear;$('wearDetail').textContent=details;
-let bring=rain>=50?'Take an umbrella':rain>=25?'Umbrella, just in case':main.temperature_2m>=25?'Water + sunglasses':'Your daily essentials';let bringDetail=rain>=50?'Rain is likely during the period ahead.':rain>=25?'There is some rain risk later.':'No major rain warning in this forecast.';if(gust>=45)bringDetail+=' Expect strong gusts.';$('bring').textContent=bring;$('bringDetail').textContent=bringDetail;
-const rainy=look.find(i=>(h.precipitation_probability[i]??0)>=50);const commute= h.time.map((x,i)=>({x,i})).filter(o=>o.x.startsWith(target+'T')&&Number(o.x.slice(11,13))>=16&&Number(o.x.slice(11,13))<=19);const returnRisk=maxNums(commute.map(o=>h.precipitation_probability[o.i]));let head=rainy!==undefined?'Rain risk rises around '+h.time[rainy].slice(11,16)+'. ':'No strong rain signal in the forecast window. ';if(returnRisk>=50)head+='Chance of rain around your return home: '+returnRisk+'%.';else if(gust>=45)head+='Very windy at times; check your outer layer.';else head+='Return-home rain risk (16–19h): '+returnRisk+'%.';$('headsUp').textContent=head;$('hourTitle').textContent=state.evening?'Tomorrow morning · hourly rain chance':'Next 5 hours · hourly rain chance';renderReminders();setStatus('Shared tasks saved on this tablet · Weather updated '+new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(new Date(state.lastUpdate)))}
-async function fetchWeather(){const b=$('refresh');b.disabled=true;setStatus('Updating Novi Sad forecast…');const u=new URL('https://api.open-meteo.com/v1/forecast');Object.entries({latitude:'45.2671',longitude:'19.8335',timezone:TZ,forecast_days:'3',current:'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m',hourly:'temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m',daily:'sunrise,sunset'}).forEach(([k,v])=>u.searchParams.set(k,v));try{const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw Error('Forecast unavailable');const w=await res.json();if(!w.hourly||!w.current)throw Error('Incomplete weather');state.weather=w;state.lastUpdate=Date.now();renderWeather()}catch(e){console.warn(e);setStatus('Weather unavailable · Your tasks still work offline');if(!state.weather){$('feels').textContent='Connect to Wi-Fi for the forecast';$('wear').textContent='Weather unavailable';$('wearDetail').textContent='Check the forecast before leaving.';$('bring').textContent='Keys · phone · wallet';$('bringDetail').textContent='Your task board is still available.';$('headsUp').textContent='Weather data will load when the connection returns.'}}finally{b.disabled=false}}
-const quotes=[['The secret of getting ahead is getting started.','Mark Twain (often attributed)'],['Well done is better than well said.','Benjamin Franklin'],['It is not enough to be busy; so are the ants. The question is: What are we busy about?','Henry David Thoreau'],['The journey of a thousand miles begins with a single step.','Laozi (traditional rendering)'],['What we do now echoes in eternity.','A popular reflection'],['The best way out is always through.','Robert Frost'],['The only way to do great work is to love what you do.','Steve Jobs']];function renderQuote(){const d=ymd();const idx=Math.floor(Date.parse(d+'T00:00:00Z')/86400000)%quotes.length;$('quote').textContent='“'+quotes[idx][0]+'”';$('quoteAuthor').textContent='— '+quotes[idx][1]};
-function renderReminderEditor(){const holder=$('reminderEditList');holder.replaceChildren();for(const [idx,item] of data.reminders.entries()){const line=node('div',undefined,'reminderEditRow');line.append(node('span',item));const remove=node('button','Remove','action');remove.type='button';remove.setAttribute('aria-label','Remove '+item);remove.onclick=()=>{data.reminders.splice(idx,1);save();renderReminders();renderReminderEditor()};line.append(remove);holder.append(line)}if(!data.reminders.length)holder.append(node('p','No items yet. Add one below.','dialogHelp'))}
-$('editReminders').onclick=()=>{renderReminderEditor();$('newReminder').value='';$('reminderDialog').showModal()};$('reminderForm').onsubmit=e=>{e.preventDefault();const item=$('newReminder').value.trim();if(!item)return;if(!data.reminders.some(r=>r.toLowerCase()===item.toLowerCase())){data.reminders.push(item);save();renderReminders();renderReminderEditor()}$('newReminder').value='';$('newReminder').focus()};
-$('addTask').onclick=()=>{$('taskForm').reset();$('taskDialog').showModal();$('taskTitle').focus()};$('addReminder').onclick=()=>{$('eventForm').reset();$('eventDate').value=state.evening?plusDay(ymd()):ymd();$('eventDialog').showModal()};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('taskForm').onsubmit=e=>{e.preventDefault();const title=$('taskTitle').value.trim();if(!title)return;data.tasks.push({id:globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random(),title,owner:$('taskOwner').value,priority:$('taskPriority').value,due:$('taskDue').value,status:'todo'});save();renderBoard();$('taskDialog').close()};$('eventForm').onsubmit=e=>{e.preventDefault();const title=$('eventTitle').value.trim();if(!title)return;data.events.push({id:String(Date.now())+Math.random(),title,date:$('eventDate').value,time:$('eventTime').value});save();renderReminders();$('eventDialog').close()};$('toggleMode').onclick=()=>{state.forceEvening=state.forceEvening===null?!state.evening:null;tick()};$('refresh').onclick=fetchWeather;$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({tasks:data.tasks,events:data.events,reminders:data.reminders},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='home-hq-backup-'+ymd()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-// The app manifest launches the installed Home HQ in fullscreen on supported Android devices.
-// This button provides the same experience while testing in an ordinary browser tab.
-const fullscreenBtn=$('fullscreenBtn');
-const updateFullscreenButton=()=>{if(!fullscreenBtn)return;const immersive=Boolean(document.fullscreenElement)||matchMedia('(display-mode: fullscreen)').matches;fullscreenBtn.textContent=immersive?'⛶ Fullscreen on':'⛶ Fullscreen';fullscreenBtn.disabled=immersive;};
-fullscreenBtn.addEventListener('click',async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen?.()}else{await document.exitFullscreen?.()}}catch(err){console.warn('Fullscreen not available:',err)}updateFullscreenButton()});
-document.addEventListener('fullscreenchange',updateFullscreenButton);
-if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Offline setup unavailable',err)))}
-updateFullscreenButton();
-renderQuote();renderBoard();tick();fetchWeather();setInterval(tick,20000);setInterval(()=>{if(!document.hidden)fetchWeather()},15*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(Date.now()-state.lastUpdate>15*60*1000)fetchWeather()}});
-</script></body></html>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ='Europe/Belgrade';
+const KEY='home-hq-local-v1';
+const defaultData={tasks:[],events:[],goal:'',goalNote:'',reminders:['Keys','Phone','Wallet'],shopping:[]};
+let data;
+try{data={...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')}; if(!Array.isArray(data.tasks))data.tasks=[]; if(!Array.isArray(data.events))data.events=[]; if(!Array.isArray(data.reminders))data.reminders=[...defaultData.reminders]; if(!Array.isArray(data.shopping))data.shopping=[];}catch{data={...defaultData}}
+const state={weather:null,lastUpdate:0,forceEvening:null,evening:false,currentView:'home'};
+const statuses=['todo','doing','done'];
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(data))}catch{ setStatus('Storage unavailable. Changes may not persist.') } }
+function setStatus(t){ $('status').textContent=t }
+function node(tag,text,cls){ const n=document.createElement(tag); if(text!==undefined)n.textContent=String(text); if(cls)n.className=cls; return n; }
+function nowParts(){const x=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()); return Object.fromEntries(x.map(z=>[z.type,z.value]));}
+function ymd(p=nowParts()){ return `${p.year}-${p.month}-${p.day}`; }
+function plusDay(d){ let z=new Date(d+'T12:00:00Z'); z.setUTCDate(z.getUTCDate()+1); return z.toISOString().slice(0,10); }
+function humanDate(){ return new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(new Date()); }
+function setView(view){ state.currentView=view; ['home','board','shopping'].forEach(v=>{ $(v+'View').classList.toggle('hidden',v!==view); document.querySelector(`.tab[data-view="${v}"]`).classList.toggle('active',v===view);}); }
+function tick(){ const p=nowParts(); $('clock').textContent=p.hour+':'+p.minute; $('date').textContent=humanDate(); const evening=state.forceEvening ?? (Number(p.hour)>=17); state.evening=evening; document.body.classList.toggle('evening',evening); $('toggleMode').textContent=state.forceEvening!==null ? 'Auto mode' : (evening ? 'Day preview' : 'Evening preview'); $('briefTag').textContent=evening ? 'Tomorrow outside check' : 'Daily outside check'; $('briefTitle').textContent=evening ? 'Prepare for tomorrow' : 'Before you leave'; $('heroDesc').textContent=evening ? 'Tomorrow morning and your trip back later in the day.' : 'Weather, clothing, and the one thing you should know before going out.'; $('rainLabel').textContent=evening ? 'Rain chance tomorrow' : 'Rain chance today'; }
+function fmt(v,unit=''){ return Number.isFinite(v)?Math.round(v)+unit:'—'; }
+function maxNums(arr){ return Math.max(0,...arr.filter(Number.isFinite)); }
+function icon(code,isDay=true){ if(code===0)return isDay?'☀️':'🌙'; if(code<=2)return'🌤️'; if(code===3)return'☁️'; if(code<51)return'🌫️'; if(code<70||code>=80&&code<=82)return'🌧️'; if(code<90)return'🌨️'; return'⛈️'; }
+function condition(code){ if(code===0)return'Clear'; if(code<=2)return'Partly cloudy'; if(code===3)return'Cloudy'; if(code<51)return'Foggy'; if(code<70||code>=80&&code<=82)return'Rainy'; if(code<90)return'Snowy'; return'Stormy'; }
+function renderBoard(){ for(const s of statuses){ const box=$(s+'Cards'); box.replaceChildren(); const arr=data.tasks.filter(t=>t.status===s); $(s+'Count').textContent=arr.length; if(!arr.length){ box.append(node('div', s==='done'?'Nothing finished yet.':'Nothing here yet.','empty')); continue;} for(const t of arr){ const c=node('article',undefined,'task'); c.append(node('div',t.title,'taskname')); let meta=[t.owner==='Me'?'Nikola':t.owner==='Wife'?'Olivera':(t.owner||'Both')]; if(t.priority==='High')meta.push('Important'); if(t.due)meta.push(t.due===ymd()?'Today':t.due===plusDay(ymd())?'Tomorrow':t.due.slice(5)); c.append(node('div',meta.join(' · '),'taskmeta')); const acts=node('div',undefined,'taskbuttons'); const left=node('div'); for(const [symbol,dir] of [['←',-1],['→',1]]){ const b=node('button',symbol,'move'); b.type='button'; const next=statuses.indexOf(s)+dir; b.disabled=next<0||next>2; b.onclick=()=>{ t.status=statuses[next]; save(); renderAllData(); }; left.append(b);} acts.append(left); const del=node('button','×','remove'); del.type='button'; del.title='Delete task'; del.onclick=()=>{ if(confirm('Delete '+t.title+'?')){ data.tasks=data.tasks.filter(x=>x.id!==t.id); save(); renderAllData(); } }; acts.append(del); c.append(acts); box.append(c); } } }
+function renderHomeTaskSummary(){ const active=data.tasks.filter(t=>t.status!=='done'); const doing=active.filter(t=>t.status==='doing').length; const todo=active.filter(t=>t.status==='todo').length; const doneToday=data.tasks.filter(t=>t.status==='done').length; const sum=$('boardSummary'); sum.replaceChildren(); [['To do',todo],['Doing',doing],['Done',doneToday]].forEach(([label,val])=>{ const b=node('span',`${label}: ${val}`,'summaryBadge'); sum.append(b); }); const list=$('focusList'); list.replaceChildren(); const items=[...active].sort((a,b)=> (a.priority==='High'?0:1) - (b.priority==='High'?0:1) || ((a.due||'9999').localeCompare(b.due||'9999'))).slice(0,4); if(!items.length){ list.append(node('div','No active tasks right now. Add a task or enjoy the empty board.','empty')); return; } for(const t of items){ const row=node('div',undefined,'focusItem'); const left=node('div'); left.append(node('div',t.title,'title')); const meta=[]; meta.push(t.owner==='Me'?'Nikola':t.owner==='Wife'?'Olivera':(t.owner||'Both')); meta.push(t.status==='doing'?'Doing':'To do'); if(t.priority==='High')meta.push('Important'); if(t.due)meta.push(t.due===ymd()?'Today':t.due===plusDay(ymd())?'Tomorrow':t.due.slice(5)); left.append(node('div',meta.join(' · '),'meta')); row.append(left); list.append(row); } }
+function renderReminders(){ const chips=$('customReminders'); chips.replaceChildren(); if(!data.reminders.length) chips.append(node('span','Add your essentials','pill')); else data.reminders.forEach(item=>chips.append(node('span',item,'pill')));
+ const today=$('todayOnly'); today.replaceChildren(); const dynamic=getDynamicCarryItems(); if(!dynamic.length) today.append(node('span','Nothing special today','pill')); else dynamic.forEach(item=>today.append(node('span',item,'pill'))); }
+function getDynamicCarryItems(){ const items=[]; if(state.weather){ const cw=getCarryWeatherInfo(); if(cw.rain>=35) items.push('Umbrella'); if(cw.temp>=22) items.push('Water'); if(cw.sun) items.push('Sunglasses'); if(cw.gust>=45) items.push('Windproof layer'); }
+ const nextEvent=getNextEvent(); if(nextEvent) items.push(`${nextEvent.time} ${nextEvent.title}`);
+ const unbought=data.shopping.filter(x=>!x.bought).length; if(unbought>0) items.push(`Shopping: ${unbought} item${unbought===1?'':'s'}`);
+ return items.slice(0,4);
+}
+function getNextEvent(){ const today=state.evening?plusDay(ymd()):ymd(); return [...data.events].filter(e=>e.date===today).sort((a,b)=>a.time.localeCompare(b.time))[0] || null; }
+function renderShoppingPreview(){ const box=$('shoppingPreview'); box.replaceChildren(); const unbought=data.shopping.filter(x=>!x.bought); $('shoppingSummary').textContent=unbought.length ? `${unbought.length} item${unbought.length===1?'':'s'} left to buy.` : 'Your shopping list is empty right now.'; if(!unbought.length){ box.append(node('div','Nothing to buy right now.','empty')); return; } unbought.slice(0,5).forEach(item=>{ const row=node('div',undefined,'previewRow'); const left=node('div'); left.append(node('div',item.name,'name')); if(item.qty) left.append(node('div',item.qty,'meta')); row.append(left); const badge=node('span','Pending','summaryBadge'); row.append(badge); box.append(row); }); if(unbought.length>5){ box.append(node('div',`+ ${unbought.length-5} more items in the full list`,'smallMuted')); } }
+function renderShoppingView(){ const box=$('shopList'); box.replaceChildren(); if(!data.shopping.length){ box.append(node('div','Your shopping list is empty. Add the first item on the right.','empty')); return; } [...data.shopping].sort((a,b)=> Number(a.bought)-Number(b.bought)).forEach(item=>{ const row=node('div',undefined,'shopItem'+(item.bought?' done':'')); const cb=document.createElement('input'); cb.type='checkbox'; cb.className='checkbox'; cb.checked=!!item.bought; cb.onchange=()=>{ item.bought=cb.checked; save(); renderAllData(); }; row.append(cb); const main=document.createElement('div'); main.append(node('div',item.name,'shopName')); if(item.qty) main.append(node('div',item.qty,'shopQty')); row.append(main); const status=node('span',item.bought?'Bought':'Pending','summaryBadge'); row.append(status); const del=node('button','×','remove'); del.type='button'; del.onclick=()=>{ data.shopping=data.shopping.filter(x=>x.id!==item.id); save(); renderAllData(); }; row.append(del); box.append(row); }); }
+function renderQuote(){ const quotes=[['The secret of getting ahead is getting started.','Mark Twain (often attributed)'],['Well done is better than well said.','Benjamin Franklin'],['The best way out is always through.','Robert Frost'],['Small deeds done are better than great deeds planned.','Peter Marshall'],['Do what you can, with what you have, where you are.','Theodore Roosevelt'],['Simplicity is the ultimate sophistication.','Leonardo da Vinci (attributed)']]; const d=ymd(); const idx=Math.floor(Date.parse(d+'T00:00:00Z')/86400000)%quotes.length; $('quote').textContent='“'+quotes[idx][0]+'”'; $('quoteAuthor').textContent='— '+quotes[idx][1]; }
+function getCarryWeatherInfo(){ const w=state.weather; if(!w) return {rain:0,temp:0,gust:0,sun:false}; const p=nowParts(), today=ymd(p), target=state.evening?plusDay(today):today, h=w.hourly; const start= state.evening ? h.time.findIndex(x=>x>=target+'T07:00') : h.time.findIndex(x=>x>=today+'T'+p.hour+':00'); const i=Math.max(0,start); const look = h.time.map((x,idx)=>({x,idx})).filter(o=>o.x.startsWith(target+'T') && Number(o.x.slice(11,13))>= (state.evening?7:Number(p.hour)) && Number(o.x.slice(11,13))<=19 ).map(o=>o.idx); return { rain:maxNums(look.map(j=>h.precipitation_probability[j])), temp:h.temperature_2m[i], gust:maxNums(look.map(j=>h.wind_gusts_10m[j])), sun:(h.weather_code[i]===0 || h.weather_code[i]===1) } }
+function renderWeather(){ const w=state.weather; if(!w) return; const p=nowParts(), today=ymd(p), target=state.evening?plusDay(today):today, h=w.hourly, c=w.current, d=w.daily; let currentIndex = state.evening ? h.time.findIndex(x=>x>=target+'T07:00') : h.time.findIndex(x=>x>=today+'T'+p.hour+':00'); if(currentIndex<0) currentIndex=0; const main = state.evening ? {temperature_2m:h.temperature_2m[currentIndex], apparent_temperature:h.apparent_temperature[currentIndex], weather_code:h.weather_code[currentIndex], wind_speed_10m:h.wind_speed_10m[currentIndex], is_day:1} : c; const homewardIndices = [16,17,18,19].map(hr => h.time.findIndex(x=>x.startsWith(target+'T'+String(hr).padStart(2,'0')+':00'))).filter(i=>i>=0);
+ const rain=maxNums(homewardIndices.length?homewardIndices.map(i=>h.precipitation_probability[i]):[0]); const gust=maxNums(homewardIndices.length?homewardIndices.map(i=>h.wind_gusts_10m[i]):[main.wind_speed_10m]); const relevantDay=d.time.indexOf(target);
+ $('weatherIcon').textContent=icon(main.weather_code, !!main.is_day); $('temperature').textContent=fmt(main.temperature_2m,'°'); $('feels').textContent=condition(main.weather_code)+' · Feels like '+fmt(main.apparent_temperature,'°C'); $('rainChance').textContent=fmt(maxNums(h.time.map((x,i)=> x.startsWith(target)?h.precipitation_probability[i]:-Infinity).filter(Number.isFinite)), '%'); $('wind').textContent=fmt(main.wind_speed_10m,' km/h'); $('gust').textContent=fmt(gust,' km/h'); $('sunset').textContent=d.sunset?.[relevantDay]?.slice(11,16)||'—'; $('returnRain').textContent=fmt(rain,'%');
+ $('leaveNowTemp').textContent=fmt(main.temperature_2m,'°'); $('leaveNowText').textContent=`${condition(main.weather_code)} · feels like ${fmt(main.apparent_temperature,'°C')} · wind ${fmt(main.wind_speed_10m,' km/h')}`;
+ const strip=$('homewardStrip'); strip.replaceChildren(); if(!homewardIndices.length){ strip.append(node('div','No later forecast available yet.','empty')); } else homewardIndices.forEach(i=>{ const card=node('div',undefined,'hourCard'); card.append(node('div',h.time[i].slice(11,16),'ht')); card.append(node('div',icon(h.weather_code[i]),'hi')); card.append(node('div',fmt(h.temperature_2m[i],'°'),'hv')); card.append(node('div',fmt(h.precipitation_probability[i],'%')+' rain','hr')); strip.append(card); });
+ const feels=main.apparent_temperature; let wear= feels<0?'Winter coat' : feels<7?'Warm coat' : feels<13?'Jacket + layer' : feels<18?'Light jacket' : feels<23?'Light layers' : 'T‑shirt / light clothes'; let detail = feels<13 ? 'Long trousers and closed shoes.' : feels<23 ? 'Regular trousers and comfortable shoes.' : 'Dress lighter and stay comfortable.'; if(gust>=40) detail += ' Wind can make it feel cooler.'; if(rain>=50) detail += ' Bring something rain-safe.'; $('wear').textContent=wear; $('wearDetail').textContent=detail;
+ const carry=$('dynamicCarry'); carry.replaceChildren(); const items=[]; if(rain>=35) items.push('☂ Umbrella'); if(gust>=45) items.push('🧥 Windproof layer'); if(main.temperature_2m>=22) items.push('💧 Water'); if((main.weather_code===0||main.weather_code===1) && main.temperature_2m>=12) items.push('🕶 Sunglasses'); if(!items.length) items.push('✓ Usual essentials are enough'); items.forEach(t=>carry.append(node('span',t,'pill')));
+ renderReminders(); setStatus('Tasks and shopping stay on this tablet · Weather updated '+new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(new Date(state.lastUpdate)));
+ }
+async function fetchWeather(){ const b=$('refresh'); b.disabled=true; setStatus('Updating Novi Sad forecast…'); const u=new URL('https://api.open-meteo.com/v1/forecast'); Object.entries({latitude:'45.2671',longitude:'19.8335',timezone:TZ,forecast_days:'3',current:'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m',hourly:'temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m',daily:'sunrise,sunset'}).forEach(([k,v])=>u.searchParams.set(k,v)); try{ const res=await fetch(u,{cache:'no-store'}); if(!res.ok) throw Error('Forecast unavailable'); const w=await res.json(); if(!w.hourly||!w.current) throw Error('Incomplete weather'); state.weather=w; state.lastUpdate=Date.now(); renderWeather(); }catch(e){ console.warn(e); setStatus('Weather unavailable · Your tasks and shopping still work offline'); if(!state.weather){ $('feels').textContent='Connect to Wi‑Fi for the forecast'; $('wear').textContent='Weather unavailable'; $('wearDetail').textContent='Check the forecast before leaving.'; $('todayOnly').replaceChildren(node('span','Weather items appear when forecast is available','pill')); $('homewardStrip').replaceChildren(node('div','Homeward forecast appears when online.','empty')); }} finally{ b.disabled=false; } }
+function renderReminderEditor(){ const holder=$('reminderEditList'); holder.replaceChildren(); if(!data.reminders.length) holder.append(node('p','No essentials yet. Add one below.','help')); data.reminders.forEach((item,idx)=>{ const row=document.createElement('div'); row.className='previewRow'; row.append(node('div',item,'name')); const rem=node('button','Remove','action'); rem.type='button'; rem.onclick=()=>{ data.reminders.splice(idx,1); save(); renderReminders(); renderReminderEditor(); }; row.append(rem); holder.append(row); }); }
+function renderAllData(){ renderBoard(); renderHomeTaskSummary(); renderShoppingPreview(); renderShoppingView(); renderReminders(); renderQuote(); if(state.weather) renderWeather(); }
+$('refresh').onclick=()=>fetchWeather(); $('toggleMode').onclick=()=>{ state.forceEvening = state.forceEvening===null ? !state.evening : null; tick(); if(state.weather) renderWeather(); renderReminders(); }; $('fullscreenBtn').onclick=()=>{ const root=document.documentElement; if(document.fullscreenElement) document.exitFullscreen?.(); else root.requestFullscreen?.().catch(()=>{}); };
+document.querySelectorAll('.tab').forEach(btn=> btn.onclick=()=> setView(btn.dataset.view)); document.querySelectorAll('[data-goto]').forEach(btn=> btn.onclick=()=> setView(btn.dataset.goto));
+$('addTask').onclick=()=> $('taskDialog').showModal(); $('taskForm').onsubmit=e=>{ e.preventDefault(); const title=$('taskTitle').value.trim(); if(!title) return; data.tasks.push({id:Date.now()+Math.random(), title, owner:$('taskOwner').value, due:$('taskDue').value, priority:$('taskPriority').value, status:'todo'}); save(); $('taskForm').reset(); $('taskDialog').close(); renderAllData(); setView('board'); };
+$('addReminder').onclick=()=> $('eventDialog').showModal(); $('eventForm').onsubmit=e=>{ e.preventDefault(); data.events.push({id:Date.now()+Math.random(), title:$('eventTitle').value.trim(), date:$('eventDate').value, time:$('eventTime').value}); save(); $('eventForm').reset(); $('eventDialog').close(); renderReminders(); };
+$('editReminders').onclick=()=>{ renderReminderEditor(); $('newReminder').value=''; $('reminderDialog').showModal(); }; $('reminderForm').onsubmit=e=>{ e.preventDefault(); const item=$('newReminder').value.trim(); if(!item) return; if(!data.reminders.includes(item)) data.reminders.push(item); save(); renderReminders(); renderReminderEditor(); $('newReminder').value=''; };
+$('shoppingForm').onsubmit=e=>{ e.preventDefault(); const name=$('shopName').value.trim(); if(!name) return; data.shopping.push({id:Date.now()+Math.random(), name, qty:$('shopQty').value.trim(), bought:false}); save(); $('shoppingForm').reset(); renderAllData(); };
+$('clearBought').onclick=()=>{ const before=data.shopping.length; data.shopping=data.shopping.filter(x=>!x.bought); if(data.shopping.length!==before){ save(); renderAllData(); } };
+async function copyShopping(){ const lines=data.shopping.filter(x=>!x.bought).map(x=> '• '+x.name + (x.qty? ' — '+x.qty : '')); const text=lines.length?lines.join('\n'):'Shopping list is empty.'; try{ await navigator.clipboard.writeText(text); setStatus('Shopping list copied.'); }catch{ setStatus('Could not copy automatically.'); } }
+$('copyShopping').onclick=copyShopping; $('copyShopping2').onclick=copyShopping;
+$('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='home-hq-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
+document.querySelectorAll('[data-close]').forEach(btn=> btn.onclick=()=> $(btn.dataset.close).close());
+function registerSW(){ if(!('serviceWorker' in navigator)) return; navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+(function init(){ setView('home'); tick(); setInterval(tick,15000); renderAllData(); fetchWeather(); renderQuote(); registerSW(); })();
+</script>
+</body>
+</html>
